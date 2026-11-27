@@ -88,7 +88,7 @@ async function refresh() {
   rateNotice = '更新中';
   rateInfo();
   try {
-    const response = await fetch(location.hostname.endsWith('.workers.dev') ? './rates' : 'https://api.frankfurter.dev/v2/rates?base=TWD&quotes=USD,CAD', {
+    const response = await fetch((location.hostname === 'shopping-compare.zenkispwan.com' || location.hostname.endsWith('.workers.dev')) ? './rates' : 'https://api.frankfurter.dev/v2/rates?base=TWD&quotes=USD,CAD', {
       cache:'no-store', signal:AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error('Rate request failed');

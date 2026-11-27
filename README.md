@@ -8,6 +8,6 @@
 
 本機預覽可用 `python -m http.server 8765 --directory public`。計算測試使用 `node --test`。
 
-正式網站 https://shopping-price-compare.zenkispwan.workers.dev/
+正式網站 https://shopping-compare.zenkispwan.com/
 
 Cloudflare Worker 部署檔可用 `node cloudflare/bundle.mjs` 產生。將輸出作為 JavaScript module 更新同名 Worker。
