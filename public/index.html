@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102921">
+<title>美加購物比價</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap"><p class="route">SEATTLE / TULALIP / VANCOUVER</p><h1>美加購物比價</h1><p>輸入店內標價，算出含稅、折扣和刷卡費的台幣總額。</p></div></header>
+<main class="wrap">
+<nav aria-label="功能"><a href="#compare">購物比價</a><a href="#convert">快速換算</a><a href="#records">現場紀錄</a></nav>
+<section id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">哪邊買比較便宜？</h2>
+<form id="prices">
+<div class="grid">
+<fieldset><legend>美國 <small>USD</small></legend>
+<label>購物地點<select id="location"><option value="seattle">Seattle</option><option value="tulalip">Tulalip Outlet</option></select></label>
+<label>未稅標價<input id="usPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 98"></label>
+<div class="grid compact"><label>商品折扣 %<input id="usDiscount" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label>
+<label>再折 %<input id="usExtra" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label></div></fieldset>
+<fieldset><legend>加拿大 <small>CAD</small></legend><p class="place">Vancouver</p>
+<label>未稅標價<input id="caPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 118"></label>
+<div class="grid compact"><label>商品折扣 %<input id="caDiscount" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label>
+<label>再折 %<input id="caExtra" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label></div></fieldset>
+</div></form>
+<div class="result" aria-live="polite"><strong id="verdict"></strong>
+<div class="grid compact"><div><small>美國含稅＋刷卡費</small><b id="usTotal">—</b><span id="usLocal"></span></div><div><small>加拿大含稅＋刷卡費</small><b id="caTotal">—</b><span id="caLocal"></span></div></div>
+<div class="threshold"><p id="caThreshold"></p><p id="usThreshold"></p></div></div>
+<p class="hint">折扣依序相乘，之後加稅與刷卡費。損益平衡以另一地的未稅標價表示。金額為試算，未計入關稅及退稅。</p>
+<details id="settings"><summary>調整匯率、稅率與刷卡費</summary>
+<form id="assumptions">
+<label class="toggle"><input id="auto" type="checkbox" checked> 自動使用最新公布的參考匯率</label>
+<div class="grid compact"><label>1 USD 換 TWD<input id="usd" type="number" inputmode="decimal" min="0.000001" step="any" required></label><label>1 CAD 換 TWD<input id="cad" type="number" inputmode="decimal" min="0.000001" step="any" required></label>
+<label>Seattle 稅率 %<input id="seattle" type="number" inputmode="decimal" min="0" max="100" step="any" required></label><label>Tulalip 稅率 %<input id="tulalip" type="number" inputmode="decimal" min="0" max="100" step="any" required></label><label>Vancouver 稅率 %<input id="vancouver" type="number" inputmode="decimal" min="0" max="100" step="any" required></label><label>海外刷卡費 %<input id="fee" type="number" inputmode="decimal" min="0" max="100" step="any" required></label></div>
+</form>
+<p class="hint">華州 2026/10/01–12/31：Seattle 10.55%，Tulalip 9.10%（4233，其他地址可能不同）。Vancouver 一般應稅服飾為 GST 5%＋PST 7%，2026/11/27 查核。 <a href="https://dor.wa.gov/sites/default/files/2026-08/Q426_LSU-flyer-by-county.pdf">華州官方稅率</a> · <a href="https://dor.wa.gov/TaxRateLookup">依地址查稅</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html">加拿大官方稅率</a></p>
+</details>
+<div class="rate"><p id="rateLabel" aria-live="polite"></p><button id="refresh" type="button">更新匯率</button></div>
+<p class="hint">匯率來源 <a href="https://frankfurter.dev/">Frankfurter</a>，依來源每日發布，與銀行刷卡入帳匯率可能不同。</p>
+</section>
+<section id="convert"><h2>快速換算</h2><p class="hint">輸入任一幣別，即可換算另外兩種。此處只換算匯率。</p><div class="grid currencies">
+<label>美元 USD<input id="convertUSD" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></label>
+<label>加幣 CAD<input id="convertCAD" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></label>
+<label>台幣 TWD<input id="convertTWD" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></label></div></section>
+<section id="brands"><h2>品牌參考</h2>
+<ul class="brands"><li><a href="https://www.stussy.com/">Stüssy</a><span>同款先核對款號、配色及當地庫存。</span></li><li><a href="https://us.bape.com/">BAPE</a><span>比較同系列與同款號，留意地區限定商品。</span></li><li><a href="https://www.roots.com/">Roots</a><span>在 Vancouver 先看棉褲與帽 T 的標價。</span></li><li><a href="https://shop.lululemon.com/">lululemon</a><span>Align 等款式先確認褲長、顏色與折扣。</span></li><li><a href="https://arcteryx.com/">Arc'teryx</a><span>核對款號、年份與版本，例如 LT 或 SL。</span></li></ul></section>
+<section id="records"><h2>現場紀錄</h2><p class="hint">紀錄儲存在這台裝置的瀏覽器。可載回之前的價格與試算設定。</p>
+<form id="saveForm"><label>商品名稱<input id="itemName" maxlength="100" required placeholder="例如 Roots 棉褲"></label><button class="primary" type="submit">儲存目前比價</button></form>
+<p id="recordStatus" role="status"></p><ul id="recordList"></ul></section>
+<footer id="offline" role="status">首次連線載入後即可準備離線使用。</footer>
+</main></body></html>
