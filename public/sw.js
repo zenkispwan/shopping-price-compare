@@ -1,4 +1,4 @@
-const cacheName = 'shopping-compare-v1:' + self.registration.scope;
+const cacheName = 'shopping-compare-v2:' + self.registration.scope;
 const shell = ['./', './index.html', './style.css', './app.mjs', './math.mjs', './manifest.webmanifest', './icon.svg', './icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
